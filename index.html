@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>E단계 · 정교화된 유도 글쓰기 학습지</title>
+<style>
+  @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
+  :root{
+    --kr:#cd2e3a; --vn:#da251d; --ink:#1f2937; --muted:#6b7280;
+    --blue:#3b5bfd; --intro:#5b9bf5; --body1:#1aa179; --body2:#0f8f7e; --concl:#7b5cd6;
+    --line:#cfd6e6; --soft:#f6f8fe;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#e9edf7;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);padding:24px 12px}
+  .sheet{background:#fff;max-width:820px;margin:0 auto;padding:36px 44px 44px;border-radius:14px;box-shadow:0 12px 40px rgba(60,70,120,.16)}
+
+  .top{display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--ink);padding-bottom:15px;margin-bottom:6px}
+  .badge-e{width:54px;height:54px;border-radius:14px;background:#eafaf5;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .badge-e .eletter{font-size:30px;font-weight:900;color:var(--body1);font-family:"Arial Black",sans-serif}
+  .top h1{font-size:20px;font-weight:800;margin:0;line-height:1.3}
+  .top h1 .estage{color:var(--body1)}
+  .top .sub{font-size:13px;color:var(--muted);font-weight:700;margin-top:3px}
+  .top .pen{margin-left:auto;width:84px;height:88px;border:2px solid #d7dbe5;border-radius:12px;background:#fff;padding:11px 11px 9px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 12px rgba(60,70,120,.10);position:relative;flex:0 0 auto}
+  .top .pen .pj-title{font-size:13px;font-weight:900;letter-spacing:.5px;color:#2b2b2b}
+  .top .pen .pj-tags{display:flex;gap:5px}
+  .top .pen .pj-tags span{width:20px;height:8px;border-radius:3px}
+  .top .pen .pj-tags span:nth-child(1){background:#f3c13b}
+  .top .pen .pj-tags span:nth-child(2){background:#e8503a}
+  .top .pen .pj-lines{display:flex;flex-direction:column;gap:4px}
+  .top .pen .pj-lines i{height:4px;border-radius:2px;background:#e2e5ee;display:block}
+  .top .pen .pj-lines i:nth-child(1){width:78%}
+  .top .pen .pj-lines i:nth-child(2){width:90%}
+  .top .pen .pj-lines i:nth-child(3){width:60%}
+  .top .pen .pj-target{position:absolute;right:6px;bottom:5px;width:22px;height:22px}
+
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+  .meta .m{flex:1 1 110px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+  .meta .m label{font-size:11px;font-weight:800;color:var(--muted);display:block;margin-bottom:3px}
+  .meta .m .ln{height:18px;border-bottom:1.5px dotted #b9c2d6}
+
+  .note{background:linear-gradient(135deg,#fff7e6,#eef4ff);border:1.5px dashed #e0a91e;border-radius:12px;padding:12px 15px;font-size:13px;font-weight:700;color:#5a4a20;line-height:1.55;margin-bottom:24px;display:flex;gap:10px;align-items:flex-start}
+  .note i{color:#e0a91e;font-size:15px;margin-top:1px}
+
+  .sec{margin-bottom:22px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+  .sec-head{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff}
+  .sec-head .num{width:25px;height:25px;border-radius:50%;background:rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:0 0 auto}
+  .sec-head .ttl{font-size:15.5px;font-weight:800}
+  .sec-head .ttl small{font-weight:700;opacity:.92;font-size:12px;margin-left:4px}
+  .sec-head .tag{margin-left:auto;font-size:11px;font-weight:800;background:#fff;color:#1f2937;padding:3px 11px;border-radius:999px}
+  .sec.s-intro .sec-head{background:var(--intro)}
+  .sec.s-body1 .sec-head{background:var(--body1)}
+  .sec.s-body2 .sec-head{background:var(--body2)}
+  .sec.s-concl .sec-head{background:var(--concl)}
+  .sec-body{padding:14px 18px 16px;font-size:14px;line-height:2.05}
+  .role-tag{display:inline-block;background:#eef2ff;color:var(--blue);font-size:11px;font-weight:800;padding:2px 9px;border-radius:6px;margin-right:5px}
+  .fixed{color:#374151}
+  .bk{display:inline-block;min-width:72px;border-bottom:2px solid #9aa3b8;margin:0 3px;height:17px;vertical-align:-2px;position:relative}
+  .bk[data-h]::after{content:attr(data-h);position:absolute;left:0;right:0;top:18px;text-align:center;font-size:9.5px;color:#aeb6c8;font-weight:700;white-space:nowrap}
+  .bk.lg{min-width:150px}.bk.sm{min-width:48px}
+
+  .trend-box{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 8px;background:#fcfdff;margin:4px 0 14px}
+  .trend{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+  .trend-n{text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin-top:4px}
+  .pies{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:2px 0 14px}
+  .pie-box{flex:1 1 190px;max-width:240px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fcfdff}
+  .pie-cap{font-size:12px;font-weight:800;color:#374151;margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .flag-dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:0 0 auto}
+  .flag-dot.kr{background:var(--kr)}.flag-dot.vn{background:var(--vn)}
+  .pie{width:120px;height:120px;display:block;margin:0 auto}
+  .pp{font-size:12px;font-weight:900;text-anchor:middle}
+  .pie-leg{display:flex;flex-wrap:wrap;gap:4px 9px;justify-content:center;margin-top:6px;font-size:10px;font-weight:700;color:#555}
+  .pie-leg span{display:flex;align-items:center;gap:4px}.pie-leg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+  .pick-box{border:1.5px solid var(--line);border-radius:12px;padding:11px 14px 13px;background:#fcfdff;margin:4px 0 14px}
+  .pick-label{font-size:12px;font-weight:800;color:#374151;display:flex;align-items:center;gap:6px;margin:2px 0 8px}
+  .pick-label.r2{margin-top:13px;padding-top:11px;border-top:1.5px dashed var(--line)}
+  .pick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .mini{border:1.5px solid #e3e8f1;border-radius:9px;padding:7px 5px 6px;background:#fff;text-align:center;position:relative}
+  .mini-cap{font-size:10px;font-weight:800;color:#374151;line-height:1.25;margin-bottom:3px;min-height:28px;display:flex;flex-direction:column;justify-content:center}
+  .mini-cap small{font-weight:700;color:var(--muted);font-size:9px}
+  .ms{width:100%;height:auto;display:block}
+  .mini .pick-circle{position:absolute;top:5px;right:5px;width:15px;height:15px;border-radius:50%;border:2px solid #cfd6e6;background:#fff}
+
+  .foot{margin-top:20px;text-align:center;font-size:12px;color:#aeb6c8;font-weight:700}
+  @media print{
+    body{background:#fff;padding:0}
+    .sheet{box-shadow:none;border-radius:0;max-width:100%;padding:16px 18px}
+    .sec{break-inside:avoid}.no-print{display:none}
+  }
+  .printbar{max-width:820px;margin:0 auto 16px;text-align:right}
+  .printbar button{border:none;background:var(--body1);color:#fff;font-weight:800;font-size:14px;padding:11px 22px;border-radius:10px;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(26,161,121,.32)}
+  .printbar button:hover{filter:brightness(1.06)}
+  @media(max-width:560px){.pick-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+  <div class="printbar no-print"><button onclick="window.print()"><i class="fa-solid fa-print"></i>&nbsp; 인쇄 / PDF 저장</button></div>
+
+  <div class="sheet">
+    <div class="top">
+      <div class="badge-e"><span class="eletter">E</span></div>
+      <div>
+        <h1><span class="estage">E단계 · Elaborated Expression</span> 정교화된 유도 글쓰기 학습지</h1>
+        <div class="sub">한국 · 베트남 청소년 카페인 음료 탐구 &nbsp;|&nbsp; 서론 → 본론① → 본론② → 결론 완성하기</div>
+      </div>
+      <div class="pen"><div class="pj-title">PROJECT</div><div class="pj-tags"><span></span><span></span></div><div class="pj-lines"><i></i><i></i><i></i></div><svg class="pj-target" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="#6b7280" stroke="none"/></svg></div>
+    </div>
+
+    <div class="meta">
+      <div class="m"><label>학급 / 모둠</label><div class="ln"></div></div>
+      <div class="m"><label>학번</label><div class="ln"></div></div>
+      <div class="m"><label>이름</label><div class="ln"></div></div>
+      <div class="m"><label>우리 조가 고른 나라 (Korea / Vietnam)</label><div class="ln"></div></div>
+    </div>
+
+    <div class="note">
+      <i class="fa-solid fa-lightbulb"></i>
+      <div>밑줄(<span class="bk sm"></span>)에 우리 조에 맞는 단어를 채워 한 편의 글을 완성하세요. 회색 글씨는 그대로 쓰는 <b>고정 표현</b>이고, 밑줄만 바꾸면 한국·베트남 어느 나라든 통용돼요. 본론에서는 그래프 중 <b>하나에 ○ 표시</b>하고 그 내용으로 문장을 쓰세요. 문장을 그대로 베끼지 말고 <b>나만의 문장</b>으로!</div>
+    </div>
+
+    <!-- 서론 -->
+    <div class="sec s-intro">
+      <div class="sec-head"><span class="num">1</span><span class="ttl">서론 Introduction<small>데이터 소개</small></span><span class="tag">공통추세 + 원그래프</span></div>
+      <div class="sec-body">
+        <div class="trend-box">
+          <div class="pie-cap"><span class="flag-dot kr"></span><span class="flag-dot vn"></span> Common Trend · 피곤할수록 카페인 음료를 더 마신다</div>
+          <svg viewBox="0 0 560 200" class="trend">
+            <line x1="58" y1="18" x2="58" y2="168" stroke="#9aa3b0" stroke-width="2"/>
+            <line x1="58" y1="168" x2="540" y2="168" stroke="#9aa3b0" stroke-width="2"/>
+            <g stroke="#eef0f4"><line x1="58" y1="130" x2="540" y2="130"/><line x1="58" y1="93" x2="540" y2="93"/><line x1="58" y1="56" x2="540" y2="56"/></g>
+            <line x1="68" y1="156" x2="528" y2="40" stroke="#d23b2e" stroke-width="4"/>
+            <g fill="#d98a30" opacity="0.9"><circle cx="80" cy="150" r="4.5"/><circle cx="110" cy="146" r="4.5"/><circle cx="135" cy="152" r="4.5"/><circle cx="160" cy="134" r="4.5"/><circle cx="185" cy="140" r="4.5"/><circle cx="210" cy="120" r="4.5"/><circle cx="235" cy="126" r="4.5"/><circle cx="260" cy="112" r="4.5"/><circle cx="285" cy="116" r="4.5"/><circle cx="310" cy="98" r="4.5"/><circle cx="335" cy="104" r="4.5"/><circle cx="360" cy="86" r="4.5"/><circle cx="385" cy="92" r="4.5"/><circle cx="410" cy="74" r="4.5"/><circle cx="435" cy="80" r="4.5"/><circle cx="460" cy="62" r="4.5"/><circle cx="485" cy="68" r="4.5"/><circle cx="510" cy="50" r="4.5"/></g>
+            <text x="300" y="190" text-anchor="middle" font-size="11" font-weight="800" fill="#1f2937">Level of tiredness (피곤한 정도) →</text>
+            <text x="22" y="93" text-anchor="middle" font-size="11" font-weight="800" fill="#1f2937" transform="rotate(-90 22 93)">Caffeine ↑</text>
+          </svg>
+          <div class="trend-n">n = 48 (Korean 24, Vietnamese 24)</div>
+        </div>
+        <div class="pies">
+          <div class="pie-box">
+            <div class="pie-cap"><span class="flag-dot kr"></span> Korea (한국)</div>
+            <svg viewBox="0 0 150 150" class="pie"><circle cx="75" cy="75" r="60" fill="#f2c94c"/><path d="M75,75 L75,15 A60,60 0 0,1 128.5,102 Z" fill="#f59e0b"/><path d="M75,75 L128.5,102 A60,60 0 0,1 51,131 Z" fill="#2f9be0"/><text x="98" y="62" class="pp" fill="#3a2c05">67%</text><text x="92" y="108" class="pp" fill="#fff" font-size="10">21%</text><text x="44" y="108" class="pp" fill="#fff" font-size="9">13%</text></svg>
+            <div class="pie-leg"><span><i style="background:#f59e0b"></i>Energy</span><span><i style="background:#2f9be0"></i>Coffee</span><span><i style="background:#f2c94c"></i>Tea</span></div>
+          </div>
+          <div class="pie-box">
+            <div class="pie-cap"><span class="flag-dot vn"></span> Vietnam (베트남)</div>
+            <svg viewBox="0 0 150 150" class="pie"><circle cx="75" cy="75" r="60" fill="#16a34a"/><path d="M75,75 L75,15 A60,60 0 0,1 122,111 Z" fill="#16a34a"/><path d="M75,75 L122,111 A60,60 0 0,1 49,130 Z" fill="#f59e0b"/><path d="M75,75 L49,130 A60,60 0 0,1 75,15 Z" fill="#2f9be0"/><text x="86" y="60" class="pp" fill="#fff">58%</text><text x="86" y="112" class="pp" fill="#3a2c05" font-size="10">25%</text><text x="42" y="92" class="pp" fill="#fff" font-size="9">17%</text></svg>
+            <div class="pie-leg"><span><i style="background:#16a34a"></i>Tea</span><span><i style="background:#f59e0b"></i>Energy</span><span><i style="background:#2f9be0"></i>Coffee</span></div>
+          </div>
+        </div>
+        <span class="fixed">We studied the caffeine habits of Korean and Vietnamese students. According to the common trend, the</span>
+        <span class="bk sm" data-h="비교급"></span> <span class="fixed">tired the students in Korea and Vietnam are, the</span>
+        <span class="bk sm" data-h="비교급"></span> <span class="fixed">caffeinated drinks they</span>
+        <span class="bk sm" data-h="동사"></span><span class="fixed">. However, the two countries are different. In</span>
+        <span class="bk" data-h="나라"></span> <span class="fixed">, the largest number of students, at</span>
+        <span class="bk sm" data-h="%"></span> <span class="fixed">%, drink</span>
+        <span class="bk" data-h="음료"></span> <span class="fixed">to stay awake.</span>
+      </div>
+    </div>
+
+    <!-- 본론① -->
+    <div class="sec s-body1">
+      <div class="sec-head"><span class="num">2</span><span class="ttl">본론 ① Body<small>원인 분석 · Role 1~4</small></span><span class="tag">왜 다른 습관일까?</span></div>
+      <div class="sec-body">
+        <span class="fixed">We wanted to know why Korean and Vietnamese students have different healthy habits, so we analyzed the cause graphs.</span>
+        <div class="pick-box">
+          <div class="pick-label"><span class="flag-dot kr"></span> 한국 — 에너지 음료 소비량의 원인 (하나에 ○)</div>
+          <div class="pick-grid" id="causeKR"></div>
+          <div class="pick-label r2"><span class="flag-dot vn"></span> 베트남 — 차 소비량의 원인 (하나에 ○)</div>
+          <div class="pick-grid" id="causeVN"></div>
+        </div>
+        <span class="role-tag">Role 1</span><span class="fixed">This graph shows</span> <span class="bk" data-h="X축·원인"></span> <span class="fixed">and</span> <span class="bk" data-h="음료 소비량"></span><span class="fixed">.</span><br/>
+        <span class="role-tag">Role 2</span><span class="fixed">The line goes</span> <span class="bk sm" data-h="up/down"></span><span class="fixed">.</span><br/>
+        <span class="role-tag">Role 3</span><span class="fixed">The</span> <span class="bk sm" data-h="비교급"></span> <span class="bk" data-h="원인"></span> <span class="fixed">they have, the</span> <span class="bk sm" data-h="비교급"></span> <span class="bk" data-h="음료"></span> <span class="fixed">they drink.</span><br/>
+        <span class="role-tag">Role 4</span><span class="fixed">We think that</span> <span class="bk" data-h="나라"></span> <span class="fixed">students drink a lot of</span> <span class="bk" data-h="음료"></span> <span class="fixed">because</span> <span class="bk lg" data-h="우리 조 생각"></span><span class="fixed">.</span>
+      </div>
+    </div>
+
+    <!-- 본론② -->
+    <div class="sec s-body2">
+      <div class="sec-head"><span class="num">3</span><span class="ttl">본론 ② Body<small>결과 추론 · 원인↔결과 연결</small></span><span class="tag">너무 많이 마시면 어떤 일이 생길까?</span></div>
+      <div class="sec-body">
+        <span class="fixed">Next, we used the data to predict what would happen if they drink these drinks too much.</span>
+        <div class="pick-box">
+          <div class="pick-label"><span class="flag-dot kr"></span> 한국 — 에너지 음료를 많이 마시면? (결과 하나에 ○)</div>
+          <div class="pick-grid" id="resultKR"></div>
+          <div class="pick-label r2"><span class="flag-dot vn"></span> 베트남 — 차를 많이 마시면? (결과 하나에 ○)</div>
+          <div class="pick-grid" id="resultVN"></div>
+        </div>
+        <span class="fixed">We connected the cause and the result. The more</span> <span class="bk" data-h="원인"></span> <span class="fixed">there is, the more</span> <span class="bk" data-h="음료"></span> <span class="fixed">people drink, and the more</span> <span class="bk" data-h="음료"></span> <span class="fixed">they drink, the more</span> <span class="bk" data-h="결과"></span> <span class="fixed">they get.</span>
+      </div>
+    </div>
+
+    <!-- 결론 -->
+    <div class="sec s-concl">
+      <div class="sec-head"><span class="num">4</span><span class="ttl">결론 Conclusion<small>다짐 Resolution</small></span><span class="tag">건강하게 살려면 어떻게 해야 할까?</span></div>
+      <div class="sec-body">
+        <span class="fixed">So, to stay healthy, I should drink</span> <span class="bk" data-h="대신 마실 것"></span> <span class="fixed">instead of</span> <span class="bk" data-h="음료"></span> <span class="fixed">so that I don't drink too much</span> <span class="bk" data-h="음료"></span><span class="fixed">. I will</span> <span class="bk lg" data-h="건강을 위한 행동"></span> <span class="fixed">to keep a healthy habit.</span>
+      </div>
+    </div>
+
+    <div class="foot">성찰이 있는 DEEP PROJECT &nbsp;·&nbsp; Data → Evidence → <b>Elaborate</b> → Present</div>
+  </div>
+
+  <script>
+    function miniSVG(dir,color){
+      var dotCol=color==="#16a34a"?"#6b6f78":"#4a8af0";
+      var line=dir==="up"?'<line x1="24" y1="66" x2="106" y2="20" stroke="'+color+'" stroke-width="3"/>':'<line x1="24" y1="22" x2="106" y2="66" stroke="'+color+'" stroke-width="3"/>';
+      var dots=dir==="up"?[[30,60],[50,50],[70,42],[88,30],[102,24]]:[[30,30],[50,40],[70,48],[88,56],[102,62]];
+      var d="";dots.forEach(function(p){d+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+dotCol+'"/>';});
+      return '<svg viewBox="0 0 120 90" class="ms"><line x1="18" y1="8" x2="18" y2="74" stroke="#9aa3b0" stroke-width="1.5"/><line x1="18" y1="74" x2="112" y2="74" stroke="#9aa3b0" stroke-width="1.5"/>'+line+'<g>'+d+'</g></svg>';
+    }
+    function resultSVG(){
+      var pts=[],i;for(i=0;i<=12;i++){var t=i/12;var x=18+t*94;var y=74-Math.pow(t,1.9)*60;pts.push([x.toFixed(1),y.toFixed(1)]);}
+      var path="M"+pts.map(function(p){return p[0]+","+p[1];}).join(" L");
+      var d="";[[34,68],[52,60],[70,46],[86,30],[100,18]].forEach(function(p){d+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#3d9be0"/>';});
+      return '<svg viewBox="0 0 120 90" class="ms"><line x1="18" y1="8" x2="18" y2="74" stroke="#9aa3b0" stroke-width="1.5"/><line x1="18" y1="74" x2="112" y2="74" stroke="#9aa3b0" stroke-width="1.5"/><path d="'+path+'" fill="none" stroke="#3d9be0" stroke-width="3" stroke-linecap="round"/><g>'+d+'</g></svg>';
+    }
+    var CAUSE={kr:[["Sleep ↓","수면 시간","down"],["Temp","평균 기온","down"],["Stress ↑","스트레스 지수","up"],["Academy ↑","학원 체류 시간","up"]],vn:[["Production ↑","차 생산량","up"],["Mealtime ↑","식사 시간","up"],["Tea Price ↓","차 가격","down"],["Tea Shops ↑","차 매장 개수","up"]]};
+    var RESULT={kr:[["Heart Rate ↑","심장박동 빨라짐"],["More Tired","더 피곤해짐"],["Sleep ↓","수면 어려움"],["Headache ↑","두통 심해짐"]],vn:[["Weight ↑","몸무게 증가"],["Blood Pressure ↑","혈압 증가"],["Acne ↑","여드름 증가"],["Blood Sugar ↑","혈당 치솟음"]]};
+    function fillCause(id,list,c){var box=document.getElementById(id);list.forEach(function(it){var el=document.createElement("div");el.className="mini";el.innerHTML='<span class="pick-circle"></span><div class="mini-cap">'+it[0]+'<br><small>'+it[1]+'</small></div>'+miniSVG(it[2],c==="vn"?"#16a34a":"#22c55e");box.appendChild(el);});}
+    function fillResult(id,list){var box=document.getElementById(id);list.forEach(function(it){var el=document.createElement("div");el.className="mini";el.innerHTML='<span class="pick-circle"></span><div class="mini-cap">'+it[0]+'<br><small>'+it[1]+'</small></div>'+resultSVG();box.appendChild(el);});}
+    fillCause("causeKR",CAUSE.kr,"kr");fillCause("causeVN",CAUSE.vn,"vn");
+    fillResult("resultKR",RESULT.kr);fillResult("resultVN",RESULT.vn);
+  </script>
+</body>
+</html>
